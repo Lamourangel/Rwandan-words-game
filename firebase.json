@@ -1,0 +1,28 @@
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "video-web-61698",
+          "appId": "1:387004101390:android:d5b5bc35f3d48eabc21d5f",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "video-web-61698",
+          "configurations": {
+            "android": "1:387004101390:android:d5b5bc35f3d48eabc21d5f",
+            "ios": "1:387004101390:ios:2d8b190704e769c7c21d5f",
+            "macos": "1:387004101390:ios:2d8b190704e769c7c21d5f",
+            "web": "1:387004101390:web:b7d0850ed03a86dbc21d5f",
+            "windows": "1:387004101390:web:d99e92ace63b7124c21d5f"
+          }
+        }
+      }
+    }
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}

@@ -1,0 +1,25 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{docId} {
+      allow read: if true;
+      allow create: if
+        request.resource.data.keys().hasOnly(['level', 'word', 'coins', 'timestamp']) &&
+        request.resource.data.level is int &&
+        request.resource.data.level >= 1 &&
+        request.resource.data.level <= 25 &&
+        request.resource.data.word is string &&
+        request.resource.data.word.size() > 0 &&
+        request.resource.data.word.size() <= 32 &&
+        request.resource.data.coins is int &&
+        request.resource.data.coins >= 0 &&
+        request.resource.data.coins <= 100000 &&
+        request.resource.data.timestamp is timestamp;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
