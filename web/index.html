@@ -12,6 +12,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
+    <!-- PayPal SDK (Part 1) - Insert once per page in <head> -->
+    <script 
+      src="https://www.paypal.com/sdk/js?client-id=BAA03Iim70nt-sjlQo-sgCsnU-ql8bWn0KyE35EZ-8FkHo0qjKmHBFDEp1TF5Dg122bmkB6gKTNk0s2SEk&components=hosted-buttons&disable-funding=venmo&currency=USD">
+    </script>
+
     <style>
       html, body { 
         height: 100%; 
@@ -22,11 +27,46 @@
       #flutter_container { 
         height: 100%; 
       }
+      /* PayPal container styles */
+      .paypal-container {
+        position: fixed;
+        right: 16px;
+        bottom: 16px;
+        z-index: 9999;
+        background: rgba(255,255,255,0.03);
+        padding: 12px;
+        border-radius: 8px;
+      }
     </style>
   </head>
   <body>
     <div id="flutter_container">
       <script src="main.dart.js"></script>
     </div>
+
+    <!-- PayPal Hosted Button (Part 2) - place near your product -->
+    <div class="paypal-container" id="paypal-container-CBQCVTRDQKY34" aria-label="PayPal hosted button container"></div>
+    <script>
+      if (typeof paypal !== 'undefined' && paypal.HostedButtons) {
+        paypal.HostedButtons({
+          hostedButtonId: "CBQCVTRDQKY34",
+        }).render("#paypal-container-CBQCVTRDQKY34");
+      } else {
+        // If PayPal SDK hasn't loaded yet, try again shortly
+        var _paypalRetry = function(retries) {
+          retries = retries || 5;
+          if (typeof paypal !== 'undefined' && paypal.HostedButtons) {
+            paypal.HostedButtons({ hostedButtonId: "CBQCVTRDQKY34" }).render("#paypal-container-CBQCVTRDQKY34");
+            return;
+          }
+          if (retries > 0) {
+            setTimeout(function(){ _paypalRetry(retries - 1); }, 500);
+          } else {
+            console.warn('PayPal SDK not available. Hosted button not rendered.');
+          }
+        };
+        _paypalRetry(10);
+      }
+    </script>
   </body>
 </html>
